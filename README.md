@@ -1,73 +1,154 @@
-# React + TypeScript + Vite
+# 🛍️ Ranek - Fetch API com React + TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto desenvolvido com foco na introdução ao TypeScript aplicado ao React, consumindo uma API externa para listagem e detalhamento de produtos.
 
-Currently, two official plugins are available:
+A aplicação simula uma pequena vitrine de produtos, permitindo navegar entre listagem e página de detalhe utilizando roteamento dinâmico.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🎯 Objetivo do Projeto
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+### Este projeto foi construído com o objetivo de praticar:
 
-## Expanding the ESLint configuration
+- Tipagem de estados com useState
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Tipagem de props
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Tipagem de parâmetros com useParams
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Modelagem de tipos baseados em resposta de API
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Controle de loading e error
+
+- Consumo de API com fetch
+
+- Roteamento com React Router
+
+
+> É um projeto de caráter educacional, voltado para consolidação dos fundamentos do TypeScript no ecossistema React.
+
+---
+
+## Tecnologias Utilizadas
+
+-  React 18
+
+-  TypeScript
+
+-  React Router DOM
+
+-  Vite
+
+-  ESLint
+
+-  API Utilizada
+
+  
+
+> Os dados são consumidos da API pública da Ranek:
+
+https://ranekapi.origamid.dev/json/api/produto
+
+
+Produto individual:
+
+https://ranekapi.origamid.dev/json/api/produto/:id
+
+---
+
+# Funcionalidades
+
+- Listagem de produtos
+
+- Navegação dinâmica via rota /produto/:id
+
+- Página de detalhe do produto
+
+- Atualização dinâmica do <title> e <meta description>
+
+- Tratamento de loading e erro
+
+- Tipagem completa dos dados retornados da API
+
+---
+
+## Conceitos de TypeScript Aplicados
+
+1️) Tipagem de objetos da API
+``` TypeScript
+type Produto = {
+  id: string;
+  nome: string;
+  preco: string;
+  descricao: string;
+  fotos: Foto[];
+};
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2️) Tipagem de estado assíncrono
+``` TypeScript
+const [produto, setProduto] = React.useState<Produto | null>(null);
+```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3️) Tipagem de parâmetros de rota
+``` TypeScript
+const { id } = useParams<{ id: string }>();
+``` 
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+4️) Narrowing de tipos
+``` TypeScript
+if (!produto) return null;
+```
+
+---
+
+## Estrutura Simplificada
+```
+src/
+ ├── Components/
+ │    ├── Produtos.tsx
+ │    ├── Produto.tsx
+ │    ├── Header.tsx
+ │    ├── Footer.tsx
+ │    ├── Contato.tsx
+ │    └── Head.tsx
+ ├── App.tsx
+ ├── main.tsx
+```
+
+---
+
+# ▶ Como Rodar o Projeto
+1) Clone o repositório
+```
+git clone https://github.com/seu-usuario/fetchapi.git
+```
+
+2️) Acesse a pasta do projeto
+```
+cd fetchapi
+```
+
+3️) Instale as dependências
+```
+npm install
+```
+
+4️) Rode o projeto em ambiente de desenvolvimento
+```
+npm run dev
+```
+
+
+> O Vite irá fornecer uma URL local, geralmente:
+```
+http://localhost:5173
+```
+
+> Scripts Disponíveis
+```
+npm run dev       # inicia servidor de desenvolvimento
+npm run build     # build de produção
+npm run preview   # preview do build
+npm run lint      # executa eslint
 ```
